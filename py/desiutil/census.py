@@ -101,7 +101,7 @@ def get_options(test_args=None):
     if test_args is None:  # pragma: no cover
         options = parser.parse_args()
     else:
-        options = parser.parse_args(test_args)
+        pass
     return options
 
 
