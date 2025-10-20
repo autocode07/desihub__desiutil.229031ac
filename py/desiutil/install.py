@@ -201,17 +201,6 @@ class DesiInstall(object):
                      'DESI_PRODUCT_ROOT': None,
                      'USER': None,
                      'LANG': None}
-        for e in check_env:
-            try:
-                check_env[e] = environ[e]
-            except KeyError:
-                if e == 'DESI_PRODUCT_ROOT' and 'NERSC_HOST' in environ:
-                    self.log.info('The environment variable DESI_PRODUCT_ROOT ' +
-                                  'is not set, but this is probably not a ' +
-                                  'problem at NERSC.')
-                else:
-                    self.log.warning('The environment variable %s is not set!',
-                                     e)
         parser = ArgumentParser(description="Install DESI software.",
                                 prog=basename(argv[0]))
         parser.add_argument('-a', '--anaconda', action='store', dest='anaconda',
